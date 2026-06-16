@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Van Gogh — Arte & Tipografia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- CANVAS DE PINCELADAS (SVG background dinâmico) -->
+  <canvas id="brushCanvas"></canvas>
+
+  <!-- CURSOR PERSONALIZADO -->
+  <div class="cursor-brush" id="cursorBrush"></div>
+
+  <!-- NAV -->
+  <nav class="nav" id="mainNav">
+    <div class="nav__logo">
+      <span class="nav__logo-v">V</span><span class="nav__logo-g">G</span>
+    </div>
+    <ul class="nav__links">
+      <li><a href="#manifesto">Manifesto</a></li>
+      <li><a href="#estilos">Estilos</a></li>
+      <li><a href="#galeria">Galeria</a></li>
+      <li><a href="#tipografia">Tipografia</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <button class="nav__toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero__starfield" id="starfield"></div>
+    <div class="hero__content">
+      <p class="hero__eyebrow">Arte · Tipografia · Expressão</p>
+      <h1 class="hero__title">
+        <span class="hero__title-line" data-text="Noite">Noite</span>
+        <span class="hero__title-line hero__title-line--italic" data-text="Estrelada">Estrelada</span>
+        <span class="hero__title-line hero__title-line--sm">das Palavras</span>
+      </h1>
+      <p class="hero__sub">
+        Onde cada pincelada é uma letra<br/>
+        e cada letra, uma galáxia em rotação.
+      </p>
+      <a href="#estilos" class="btn btn--primary">
+        <span>Explorar</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 5v14M5 12l7 7 7-7"/>
+        </svg>
+      </a>
+    </div>
+    <div class="hero__scroll-hint">
+      <div class="hero__scroll-line"></div>
+      <span>role para baixo</span>
+    </div>
+  </section>
+
+  <!-- MANIFESTO -->
+  <section class="manifesto" id="manifesto">
+    <div class="manifesto__brushstroke brushstroke--top"></div>
+    <div class="container">
+      <div class="manifesto__grid">
+        <div class="manifesto__quote-col">
+          <blockquote class="manifesto__quote">
+            <p>"A grande coisa é tentar, persistir, e fazer isso com amor."</p>
+            <cite>— Vincent van Gogh</cite>
+          </blockquote>
+        </div>
+        <div class="manifesto__text-col">
+          <h2 class="section-title">O Manifesto<br/><em>da Arte Viva</em></h2>
+          <p class="manifesto__body">
+            Aqui a tipografia não é suporte — ela <strong>é</strong> a obra. 
+            Cada escolha de fonte carrega uma emoção tão visceral quanto 
+            as pinceladas em espiral de Van Gogh. Acreditamos que letras 
+            têm textura, peso, e alma.
+          </p>
+          <p class="manifesto__body">
+            O estilo não é ornamento. É intenção. É o gesto que revela 
+            o artista antes mesmo que as palavras sejam lidas.
+          </p>
+          <div class="manifesto__stats">
+            <div class="stat">
+              <span class="stat__num" data-target="7">0</span>
+              <span class="stat__label">Estilos tipográficos</span>
+            </div>
+            <div class="stat">
+              <span class="stat__num" data-target="900">0</span>
+              <span class="stat__label">Cartas escritas por Van Gogh</span>
+            </div>
+            <div class="stat">
+              <span class="stat__num" data-target="37">0</span>
+              <span class="stat__label">Anos de vida do mestre</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="manifesto__brushstroke brushstroke--bottom"></div>
+  </section>
+
+  <!-- ESTILOS TIPOGRÁFICOS -->
+  <section class="estilos" id="estilos">
+    <div class="container">
+      <h2 class="section-title section-title--center">
+        Estilos de Texto<br/><em>como Pinceladas</em>
+      </h2>
+      <p class="section-sub">Cada estilo é uma técnica, cada técnica uma emoção.</p>
+      <div class="estilos__grid" id="estilosGrid">
+        <!-- Populado via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA -->
+  <section class="galeria" id="galeria">
+    <div class="galeria__header">
+      <h2 class="section-title section-title--center section-title--light">
+        Galeria<br/><em>das Formas</em>
+      </h2>
+      <div class="galeria__filter" id="galeriaFilter">
+        <button class="filter-btn active" data-filter="todos">Todos</button>
+        <button class="filter-btn" data-filter="serifas">Serifas</button>
+        <button class="filter-btn" data-filter="sem-serifa">Sem Serifa</button>
+        <button class="filter-btn" data-filter="expressivo">Expressivo</button>
+      </div>
+    </div>
+    <div class="galeria__grid" id="galeriaGrid">
+      <!-- Populado via JS -->
+    </div>
+  </section>
+
+  <!-- TIPOGRAFIA INTERATIVA -->
+  <section class="tipografia" id="tipografia">
+    <div class="container">
+      <h2 class="section-title section-title--center">
+        Seu Texto,<br/><em>Sua Obra</em>
+      </h2>
+      <p class="section-sub">Digite e experimente estilos ao vivo.</p>
+
+      <div class="tipo-lab">
+        <div class="tipo-lab__controls">
+          <div class="tipo-control">
+            <label>Estilo</label>
+            <div class="tipo-control__options" id="styleOptions">
+              <button class="tipo-opt active" data-style="playfair">Playfair</button>
+              <button class="tipo-opt" data-style="cormorant">Cormorant</button>
+              <button class="tipo-opt" data-style="mono">Mono</button>
+              <button class="tipo-opt" data-style="italic-bold">Itálico Bold</button>
+            </div>
+          </div>
+          <div class="tipo-control">
+            <label>Tamanho: <span id="sizeVal">48</span>px</label>
+            <input type="range" id="fontSize" min="24" max="120" value="48" class="tipo-slider"/>
+          </div>
+          <div class="tipo-control">
+            <label>Cor</label>
+            <div class="tipo-control__colors" id="colorOptions">
+              <button class="color-opt active" data-color="#F4D03F" style="background:#F4D03F" title="Amarelo Van Gogh"></button>
+              <button class="color-opt" data-color="#1A3A5C" style="background:#1A3A5C" title="Azul Noturno"></button>
+              <button class="color-opt" data-color="#F5F0E8" style="background:#F5F0E8" title="Creme Tela"></button>
+              <button class="color-opt" data-color="#C0392B" style="background:#C0392B" title="Vermelho Papoula"></button>
+              <button class="color-opt" data-color="#27AE60" style="background:#27AE60" title="Verde Cipreste"></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tipo-lab__preview">
+          <div class="tipo-lab__canvas" id="tipoCanvas">
+            <div class="tipo-lab__text" id="tipoDisplay" contenteditable="true">
+              Clique aqui e escreva sua obra...
+            </div>
+          </div>
+          <div class="tipo-lab__actions">
+            <button class="btn btn--secondary" id="copyTextBtn">Copiar</button>
+            <button class="btn btn--ghost" id="clearTextBtn">Limpar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PALETA DE CORES VAN GOGH -->
+  <section class="paleta">
+    <div class="container">
+      <h2 class="section-title section-title--center">
+        A Paleta<br/><em>do Mestre</em>
+      </h2>
+      <div class="paleta__grid" id="paletaGrid">
+        <!-- Populado via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO / NEWSLETTER -->
+  <section class="contato" id="contato">
+    <div class="contato__swirl" id="contactSwirl"></div>
+    <div class="container">
+      <div class="contato__inner">
+        <h2 class="section-title section-title--light">
+          Faça Parte<br/><em>da Obra</em>
+        </h2>
+        <p class="contato__sub">Receba inspirações tipográficas e artísticas toda semana.</p>
+        <form class="contato__form" id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nameInput">Seu nome</label>
+              <input type="text" id="nameInput" name="name" placeholder="Vincent..." required/>
+              <span class="form-error" id="nameError"></span>
+            </div>
+            <div class="form-group">
+              <label for="emailInput">Seu e-mail</label>
+              <input type="email" id="emailInput" name="email" placeholder="arte@estudio.com" required/>
+              <span class="form-error" id="emailError"></span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="msgInput">Sua mensagem (opcional)</label>
+            <textarea id="msgInput" name="message" rows="3" placeholder="Compartilhe sua visão..."></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full" id="submitBtn">
+            <span id="submitText">Enviar</span>
+            <div class="btn-spinner" id="btnSpinner" style="display:none"></div>
+          </button>
+          <div class="form-feedback" id="formFeedback"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <div class="footer__logo">VG</div>
+          <p>Arte e tipografia unidas pela mesma fúria criativa.</p>
+        </div>
+        <div class="footer__links">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="#manifesto">Manifesto</a></li>
+            <li><a href="#estilos">Estilos</a></li>
+            <li><a href="#galeria">Galeria</a></li>
+            <li><a href="#tipografia">Tipografia</a></li>
+          </ul>
+        </div>
+        <div class="footer__links">
+          <h4>Referências</h4>
+          <ul>
+            <li><a href="#" target="_blank">Museu Van Gogh</a></li>
+            <li><a href="#" target="_blank">Google Fonts</a></li>
+            <li><a href="#" target="_blank">Tipografia Brasileira</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>©Arte & Tipografia. Feito com ✦ e muita tinta.</p>
+        <p class="footer__quote"><em>"I am seeking, I am striving, I am in it with all my heart."</em></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast"></div>
+
+  <script src="jau.js"></script>
+</body>
+</html>
